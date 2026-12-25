@@ -127,6 +127,8 @@ flowchart LR
 | API (14 tests, every body validated against the published OpenAPI 3.1) | pagination, bbox, ephemeris limits, authz matrix (no token / unknown / viewer / operator), tenant escape (other operator gets 404 on Aurora's ids and prefixes; RLS blocks a WHERE-less query and a cross-tenant insert), idempotency replay and 409, audit chain verified, 503 feed outage, trace propagation, 429 with headers, WebSocket stream |
 | Playwright (7 journeys) | the section 17 walk with deep-link restore; reduced motion; keyboard only; feed outage and recovery; GPU context loss and recovery; 50,000-object stress; visual baselines of three motion states (shell reveal, encounter at TCA, plan view) |
 
+The visual baselines are macOS renders, so `tests/e2e/visual.spec.ts` runs on macOS only and skips on Linux CI, where other system fonts and software WebGL change a few percent of the pixels.
+
 ## Performance and observability
 
 - **Browser, real GPU** (Chrome on Apple silicon, headless with Metal, recorded during the demo): 60 FPS, p95 frame 17.7 ms,
